@@ -1,0 +1,16 @@
+[Unit]
+Description=CROUS watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=$USER
+WorkingDirectory=/home/$USER/crous_dev
+EnvironmentFile=/home/$USER/crous_dev/.env
+ExecStart=/home/$USER/crous_dev/venv/bin/python crous_watch.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
